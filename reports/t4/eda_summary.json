@@ -1,0 +1,326 @@
+{
+  "columns": [
+    "age",
+    "employment_type",
+    "income",
+    "work_tenure_years",
+    "credit_tenure_years",
+    "requested_amount",
+    "debt_to_income",
+    "payment_history",
+    "prior_defaults",
+    "term_months",
+    "interest_rate",
+    "default_label",
+    "default_probability"
+  ],
+  "correlations": {
+    "age": {
+      "pearson_default_label": -0.04980276443067076,
+      "pearson_default_probability": -0.11388054049467286
+    },
+    "credit_tenure_years": {
+      "pearson_default_label": -0.06353954889501089,
+      "pearson_default_probability": -0.1473607474078261
+    },
+    "debt_to_income": {
+      "pearson_default_label": 0.1631691308364288,
+      "pearson_default_probability": 0.37192814839279564
+    },
+    "income": {
+      "pearson_default_label": -0.06271122719368699,
+      "pearson_default_probability": -0.1439041548861983
+    },
+    "interest_rate": {
+      "pearson_default_label": 0.0026446033665211586,
+      "pearson_default_probability": -0.0010493513152160976
+    },
+    "payment_history": {
+      "pearson_default_label": 0.2372968633793377,
+      "pearson_default_probability": 0.5286072947845953
+    },
+    "prior_defaults": {
+      "pearson_default_label": 0.18977738986597018,
+      "pearson_default_probability": 0.4364414426015033
+    },
+    "requested_amount": {
+      "pearson_default_label": -0.02041861667643372,
+      "pearson_default_probability": -0.04840619863634256
+    },
+    "term_months": {
+      "pearson_default_label": 0.03915270221925525,
+      "pearson_default_probability": 0.0832983059223232
+    },
+    "work_tenure_years": {
+      "pearson_default_label": -0.0901563666902737,
+      "pearson_default_probability": -0.2013568196671784
+    }
+  },
+  "default_by_age_band": {
+    "18-30": {
+      "count": 34619,
+      "default_rate": 0.17744591120482972
+    },
+    "30-40": {
+      "count": 56229,
+      "default_rate": 0.15778335022852977
+    },
+    "40-50": {
+      "count": 59551,
+      "default_rate": 0.14191197460999816
+    },
+    "50-60": {
+      "count": 35713,
+      "default_rate": 0.13048469744910818
+    },
+    "60-75": {
+      "count": 13888,
+      "default_rate": 0.12024769585253456
+    }
+  },
+  "default_by_employment_type": {
+    "full_time": {
+      "count": 123977,
+      "default_rate": 0.12465215322196858
+    },
+    "part_time": {
+      "count": 20019,
+      "default_rate": 0.18592337279584395
+    },
+    "retired": {
+      "count": 13842,
+      "default_rate": 0.115662476520734
+    },
+    "self_employed": {
+      "count": 26293,
+      "default_rate": 0.16711672308218917
+    },
+    "unemployed": {
+      "count": 15869,
+      "default_rate": 0.2914487365303422
+    }
+  },
+  "default_by_income_band": {
+    "Q1": {
+      "count": 40000,
+      "default_rate": 0.210125
+    },
+    "Q2": {
+      "count": 40000,
+      "default_rate": 0.1358
+    },
+    "Q3": {
+      "count": 40000,
+      "default_rate": 0.128675
+    },
+    "Q4": {
+      "count": 40000,
+      "default_rate": 0.134525
+    },
+    "Q5": {
+      "count": 40000,
+      "default_rate": 0.135775
+    }
+  },
+  "default_rate": 0.14898,
+  "employment_type_counts": {
+    "full_time": 123977,
+    "part_time": 20019,
+    "retired": 13842,
+    "self_employed": 26293,
+    "unemployed": 15869
+  },
+  "latent_default_probability": {
+    "max": 0.992246,
+    "mean": 0.14973411292,
+    "min": 0.000735,
+    "std": 0.15878781597887257
+  },
+  "leakage_checks": {
+    "age_vs_default_probability": -0.11388054049467286,
+    "interest_rate_vs_default_label": 0.0026446033665211586,
+    "interest_rate_vs_default_probability": -0.0010493513152160976
+  },
+  "missing_values": {
+    "age": 0,
+    "credit_tenure_years": 0,
+    "debt_to_income": 0,
+    "default_label": 0,
+    "default_probability": 0,
+    "employment_type": 0,
+    "income": 0,
+    "interest_rate": 0,
+    "payment_history": 0,
+    "prior_defaults": 0,
+    "requested_amount": 0,
+    "term_months": 0,
+    "work_tenure_years": 0
+  },
+  "numeric_summary": {
+    "age": {
+      "1%": 19.0,
+      "25%": 34.0,
+      "5%": 23.0,
+      "50%": 42.0,
+      "75%": 50.0,
+      "95%": 62.0,
+      "99%": 70.0,
+      "count": 200000.0,
+      "max": 74.0,
+      "mean": 42.26928,
+      "min": 18.0,
+      "std": 11.743100858959226
+    },
+    "credit_tenure_years": {
+      "1%": 0.42,
+      "25%": 6.03,
+      "5%": 1.93,
+      "50%": 10.45,
+      "75%": 16.17,
+      "95%": 26.11,
+      "99%": 33.53,
+      "count": 200000.0,
+      "max": 49.95,
+      "mean": 11.7671923,
+      "min": 0.0,
+      "std": 7.517829061610121
+    },
+    "debt_to_income": {
+      "1%": 0.0,
+      "25%": 0.1828,
+      "5%": 0.06399500000000008,
+      "50%": 0.2674,
+      "75%": 0.3534,
+      "95%": 0.4813,
+      "99%": 0.5752,
+      "count": 200000.0,
+      "max": 0.892,
+      "mean": 0.2700295195,
+      "min": 0.0,
+      "std": 0.12544547268985923
+    },
+    "income": {
+      "1%": 5095.186699999999,
+      "25%": 26748.6025,
+      "5%": 8336.648000000001,
+      "50%": 38456.33,
+      "75%": 51269.5875,
+      "95%": 74201.9395,
+      "99%": 95655.41240000022,
+      "count": 200000.0,
+      "max": 193557.06,
+      "mean": 39873.3604909,
+      "min": 1890.5,
+      "std": 19598.09860879945
+    },
+    "interest_rate": {
+      "1%": 0.0906,
+      "25%": 0.105,
+      "5%": 0.0929,
+      "50%": 0.1199,
+      "75%": 0.135,
+      "95%": 0.147,
+      "99%": 0.1494,
+      "count": 200000.0,
+      "max": 0.15,
+      "mean": 0.1199597135,
+      "min": 0.09,
+      "std": 0.0173464016999543
+    },
+    "payment_history": {
+      "1%": 0.0,
+      "25%": 0.0,
+      "5%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "95%": 2.0,
+      "99%": 3.0,
+      "count": 200000.0,
+      "max": 5.0,
+      "mean": 0.61704,
+      "min": 0.0,
+      "std": 0.792524308064992
+    },
+    "prior_defaults": {
+      "1%": 0.0,
+      "25%": 0.0,
+      "5%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "95%": 1.0,
+      "99%": 1.0,
+      "count": 200000.0,
+      "max": 1.0,
+      "mean": 0.071565,
+      "min": 0.0,
+      "std": 0.2577669160189394
+    },
+    "requested_amount": {
+      "1%": 1714.4877,
+      "25%": 9431.39,
+      "5%": 3223.3235,
+      "50%": 14428.61,
+      "75%": 20692.84,
+      "95%": 33450.201499999996,
+      "99%": 46261.57980000001,
+      "count": 200000.0,
+      "max": 153420.98,
+      "mean": 15951.930902450002,
+      "min": 523.99,
+      "std": 9489.832762820874
+    },
+    "term_months": {
+      "1%": 12.0,
+      "25%": 24.0,
+      "5%": 12.0,
+      "50%": 36.0,
+      "75%": 48.0,
+      "95%": 60.0,
+      "99%": 72.0,
+      "count": 200000.0,
+      "max": 72.0,
+      "mean": 38.95422,
+      "min": 12.0,
+      "std": 16.02180600565799
+    },
+    "work_tenure_years": {
+      "1%": 0.19,
+      "25%": 4.99,
+      "5%": 1.2,
+      "50%": 9.46,
+      "75%": 15.2,
+      "95%": 24.75,
+      "99%": 31.56,
+      "count": 200000.0,
+      "max": 44.69,
+      "mean": 10.74429035,
+      "min": 0.0,
+      "std": 7.339502311524113
+    }
+  },
+  "rows": 200000,
+  "segment_bins": {
+    "age_band_labels": [
+      "18-30",
+      "30-40",
+      "40-50",
+      "50-60",
+      "60-75"
+    ],
+    "income_edges": [
+      1890.5,
+      23761.728000000003,
+      34061.746,
+      43047.07000000002,
+      54763.112,
+      193557.06
+    ],
+    "income_labels": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ]
+  }
+}
