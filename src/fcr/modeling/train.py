@@ -251,14 +251,20 @@ def assign_segments(
     out = pd.DataFrame(index=df.index)
     if "employment_type" in df.columns:
         out["employment_type"] = df["employment_type"].astype(str)
+    income = df["income"].astype(float).clip(
+        lower=float(income_edges[0]), upper=float(income_edges[-1])
+    )
     out["income_band"] = pd.cut(
-        df["income"].astype(float),
+        income,
         bins=income_edges,
         include_lowest=True,
         labels=income_labels,
     )
+    age = df["age"].astype(float).clip(
+        lower=float(age_bins[0]), upper=float(age_bins[-1])
+    )
     out["age_band"] = pd.cut(
-        df["age"].astype(float),
+        age,
         bins=list(age_bins),
         include_lowest=True,
         labels=list(age_labels),
