@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pytest
 
+from src.fcr.app.i18n import DEFAULT_LANGUAGE, LIMITATIONS, TEXTS
 from src.fcr.app.service import (
-    POLICY_NAMES,
+    POLICY_KEYS,
     build_policy_comparison,
     load_app_state,
     segment_table,
@@ -72,7 +73,7 @@ def test_pricing_variant_matches_t5_test_report(state):
         lower_threshold=state.review_lower,
         upper_threshold=state.review_upper,
     )
-    assert set(comparison) == set(POLICY_NAMES)
+    assert set(comparison) == set(POLICY_KEYS)
     expected = state.t5_report["test_policies"]["risk_pricing_variant"]["summary"]
     assert comparison["risk_pricing"].summary["total_profit"] == pytest.approx(
         expected["total_profit"]
@@ -95,11 +96,11 @@ def test_segment_table_rows_match_distribution(state):
     for segment_col in ("employment_type", "income_band", "age_band"):
         df = segment_table(result, segment_col)
         assert not df.empty
-        assert df["N"].sum() == result.summary["n_applicants"]
-        assert "Ganancia" in df.columns
+        assert df["count"].sum() == result.summary["n_applicants"]
+        assert "profit" in df.columns
 
     df = segment_table(result, "employment_type")
-    assert df["Ganancia"].sum() == pytest.approx(result.summary["total_profit"])
+    assert df["profit"].sum() == pytest.approx(result.summary["total_profit"])
 
 
 def test_invalid_band_raises(state):
@@ -114,21 +115,45 @@ def test_invalid_band_raises(state):
         )
 
 
-def test_streamlit_app_smoke():
+def test_translations_have_same_keys_and_english_default():
+    assert DEFAULT_LANGUAGE == "en"
+    assert set(TEXTS["en"]) == set(TEXTS["es"])
+    assert len(LIMITATIONS["en"]) == len(LIMITATIONS["es"]) > 0
+
+
+def test_streamlit_app_defaults_to_english_and_switches_to_spanish():
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
     at.run()
     assert not at.exception
-    assert at.title[0].value == "Credit Risk — Simulador de politicas de aprobacion"
+    assert at.title[0].value == "Credit Risk — Loan Approval Policy Simulator"
+    assert at.radio[0].options == ["English", "Español"]
+    assert at.radio[0].value == "English"
     assert len(at.slider) >= 6
     assert at.slider[0].value == pytest.approx(0.33)
     assert at.slider[1].value == pytest.approx(0.28)
     assert at.slider[2].value == pytest.approx(0.38)
+    assert at.toggle[0].value is False
     assert len(at.metric) >= 12
+    assert any(metric.label == "Estimated profit" for metric in at.metric)
 
     # Change the threshold and rerun: the app must keep working and update metrics.
     at.slider[0].set_value(0.10).run()
     assert not at.exception
     assert at.slider[0].value == pytest.approx(0.10)
     assert len(at.metric) >= 12
+
+    # Switch the language to Spanish and rerun: all main labels must update.
+    at.radio[0].set_value("Español").run()
+    assert not at.exception
+    assert at.title[0].value == "Credit Risk — Simulador de políticas de aprobación"
+    assert at.radio[0].value == "Español"
+    assert any(metric.label == "Ganancia estimada" for metric in at.metric)
+    assert len(at.metric) >= 12
+
+    # Back to English.
+    at.radio[0].set_value("English").run()
+    assert not at.exception
+    assert at.title[0].value == "Credit Risk — Loan Approval Policy Simulator"
+    assert any(metric.label == "Estimated profit" for metric in at.metric)

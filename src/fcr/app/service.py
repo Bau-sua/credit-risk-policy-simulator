@@ -17,18 +17,7 @@ from src.fcr.simulation.simulator import (
     simulate_policy,
 )
 
-POLICY_NAMES = {
-    "approve_all": "Aprobar todos",
-    "threshold": "Umbral unico",
-    "review_band": "Banda de revision manual",
-    "risk_pricing": "Umbral + precio por riesgo",
-}
-
-SEGMENT_LABELS = {
-    "employment_type": "Empleo",
-    "income_band": "Banda de ingreso",
-    "age_band": "Banda etaria",
-}
+POLICY_KEYS = ("approve_all", "threshold", "review_band", "risk_pricing")
 
 
 @dataclass(frozen=True)
@@ -155,20 +144,20 @@ def segment_rows(
     result: PolicyResult,
     segment_col: str,
 ) -> list[dict[str, Any]]:
-    """Flatten one segment distribution for display in a table."""
+    """Flatten one segment distribution with neutral keys for UI localization."""
     rows: list[dict[str, Any]] = []
     for label, entry in result.segment_distribution.get(segment_col, {}).items():
         rows.append(
             {
-                "Segmento": label,
-                "N": entry["count"],
-                "Aprobacion": entry["approval_rate"],
-                "Revision": entry["review_rate"],
-                "Participacion aprobados": entry["share_of_approved"],
-                "Ganancia": entry["profit"],
-                "Perdidas": entry["losses"],
-                "PD media": entry["mean_pd"],
-                "Default observado": entry["observed_default_rate"],
+                "segment": label,
+                "count": entry["count"],
+                "approval_rate": entry["approval_rate"],
+                "review_rate": entry["review_rate"],
+                "share_of_approved": entry["share_of_approved"],
+                "profit": entry["profit"],
+                "losses": entry["losses"],
+                "mean_pd": entry["mean_pd"],
+                "observed_default_rate": entry["observed_default_rate"],
             }
         )
     return rows
