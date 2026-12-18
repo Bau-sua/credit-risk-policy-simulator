@@ -1,0 +1,13 @@
+# Streamlit Community Cloud runtime dependencies.
+# Runtime-only closure for app.py (pandas/numpy/sklearn via src.fcr.simulation
+# -> src.fcr.modeling.train.assign_segments). Training-only packages
+# (xgboost, lightgbm, pytest) are intentionally excluded: the deployed app
+# loads precomputed T4/T5 artifacts (parquet + JSON), it does not retrain.
+# Versions match pyproject.toml / uv.lock. Select Python 3.14 in
+# Streamlit Cloud "Advanced settings" when deploying.
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+scipy==1.18.1
+pyarrow==26.0.1
