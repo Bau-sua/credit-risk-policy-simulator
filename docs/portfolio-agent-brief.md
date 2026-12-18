@@ -6,7 +6,7 @@ status: completed_awaiting_deploy_url
 year: 2026
 role: "Data Science / Machine Learning — end-to-end project (data generation, modeling, calibration, policy simulation, Streamlit app)"
 live_url: PENDIENTE_POST_DEPLOY
-repo_url: PENDIENTE_POST_PUSH_A_GITHUB
+repo_url: https://github.com/Bau-sua/credit-risk-policy-simulator
 main_file: app.py
 deploy_target: Streamlit Community Cloud
 python_version_deploy: "3.14"
@@ -164,7 +164,7 @@ El repo está deploy-ready: `requirements.txt` (solo dependencias runtime) fue
 probado en un entorno limpio —la app carga los artefactos y reproduce la
 ganancia T5 exacta. Falta únicamente el alta con la cuenta del autor:
 
-1. Subir el repo a GitHub (rama `master`) y completar `repo_url`.
+1. Repo GitHub creado y pusheado: https://github.com/Bau-sua/credit-risk-policy-simulator (rama `master`). `repo_url` ya está completo en el frontmatter.
 2. En [share.streamlit.io](https://share.streamlit.io): **New app** → repo,
    rama `master`, main file `app.py`.
 3. **Advanced settings → Python version: 3.14** (las versiones fijadas de
