@@ -72,6 +72,7 @@ El precio por riesgo es una variante opcional con PD fija; ver sus límites en [
 - [Metodología](docs/methodology.md): generador sintético, partición 60/20/20, modelos, calibración, economía y políticas.
 - [Limitaciones y uso responsable](docs/limitations.md): límites de datos, fairness, modelado, calibración, economía v1 y dashboard.
 - [Reproducción](docs/reproduction.md): requisitos, comandos, artefactos esperados, semillas y solución de problemas.
+- [Brief para el agente de portafolio](docs/portfolio-agent-brief.md): identidad, resultados, demo y pasos de deploy a Streamlit Cloud.
 - [Decisiones y bitácora](odd/tasks/credit-risk.md): especificaciones S1–S11 y registro de avance.
 - [Brief original](base.md).
 
