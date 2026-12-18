@@ -10,6 +10,8 @@ Proyecto de riesgo crediticio con datos sintéticos: estima la probabilidad de d
 
 Una herramienta **Streamlit** que permite elegir un threshold de riesgo y observar qué ocurre con la cartera:
 
+**Demo en vivo:** https://credit-risk-policy.streamlit.app/
+
 - Inglés por defecto.
 - Selector `Language / Idioma` para cambiar toda la interfaz a español.
 - Políticas: umbral único, banda de revisión manual y aprobar todos.

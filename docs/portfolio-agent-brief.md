@@ -2,10 +2,10 @@
 title_es: "Credit Risk: probabilidad de default y simulador de políticas de aprobación"
 title_en: "Credit Risk: Default Probability & Credit Policy Simulator"
 slug: credit-risk-policy-simulator
-status: completed_awaiting_deploy_url
+status: deployed
 year: 2026
 role: "Data Science / Machine Learning — end-to-end project (data generation, modeling, calibration, policy simulation, Streamlit app)"
-live_url: PENDIENTE_POST_DEPLOY
+live_url: https://credit-risk-policy.streamlit.app/
 repo_url: https://github.com/Bau-sua/credit-risk-policy-simulator
 main_file: app.py
 deploy_target: Streamlit Community Cloud
@@ -169,8 +169,8 @@ ganancia T5 exacta. Falta únicamente el alta con la cuenta del autor:
    rama `master`, main file `app.py`.
 3. **Advanced settings → Python version: 3.14** (las versiones fijadas de
    numpy/pandas/streamlit requieren Python ≥3.11; el proyecto usa 3.14).
-4. Subdominio sugerido: `fcr-credit-risk` → `https://fcr-credit-risk.streamlit.app`.
-5. Completar `live_url` en este documento y enlazarlo desde el README.
+4. App deployed by the author at https://credit-risk-policy.streamlit.app/ (verified HTTP 200 on 2026-12-18).
+5. `live_url` completado en este documento, enlazado desde el README y seteado como homepage del repo GitHub.
 
 **Capturas recomendadas para el portafolio** (tras el deploy): vista inicial
 con `t*`; banda de revisión activa; pestañas de segmentos; UI en español.
